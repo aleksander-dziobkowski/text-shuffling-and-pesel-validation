@@ -11,7 +11,7 @@
 ```bash
 docker-compose up --build
 ```
-2. **Open in a browser**
+2. **Open in a browser**  
 Text shuffling app - http://127.0.0.1:8000/exercise1/  
 PESEL validator app - http://127.0.0.1:8000/exercise2/  
 
@@ -36,7 +36,7 @@ pip install -r requirements.txt
 ```python
 python manage.py runserver
 ```
-4. **Open in a browser**
+4. **Open in a browser**  
 Text shuffling app - http://127.0.0.1:8000/exercise1/  
 PESEL validator app - http://127.0.0.1:8000/exercise2/  
 
