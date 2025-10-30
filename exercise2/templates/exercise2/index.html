@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Walidator PESEL</title>
+</head>
+<body>
+    <h2>Walidator numeru PESEL</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="{{ form.pesel.id_for_label }}">PESEL:</label>
+        {{ form.pesel }}
+        
+        {% if error_message %}
+            <ul>
+                {{ error_message }}
+            <ul>
+        {% endif %}
+
+        <button type="submit">Sprawdź</button>
+    </form>
+
+    {% if result %}
+        <hr>
+        {% if result.valid %}
+            <p><strong>PESEL:</strong> {{ result.pesel }}</p>
+            <p><strong>Status:</strong> Poprawny</p>
+            <p><strong>Data urodzenia:</strong> {{ result.birth_date }}</p>
+            <p><strong>Płeć:</strong> {{ result.gender }}</p>
+        {% else %}
+            <p><strong>Status:</strong> Niepoprawny</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>

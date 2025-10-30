@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Przesyłanie pliku</title>
+</head>
+<body>
+    <h2>Prześlij plik tekstowy</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="{{ form.file.id_for_label }}">Wybierz plik:</label>
+        {{ form.file }}
+        <button type="submit">Przetwórz</button>
+        <hr>
+        {% if result %}
+            <pre>{{ result }}</pre>
+        {% elif error_message %}
+            <pre style="color: red;">{{ error_message }}</pre>
+        {% endif %}
+    </form>
+
+</body>
+</html>
